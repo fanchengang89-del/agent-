@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="基于 LangChain ReAct Agent 的企业私有知识库问答助手">
+  <title>知库 · AI Agent 智能问答助手</title>
+  <link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img">
+            <circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="3"/>
+            <path d="M14 28c6-14 14-14 20 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="24" cy="14" r="3" fill="currentColor"/>
+            <path d="M17 38h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>知库</h1>
+          <p>AI Agent 智能问答助手</p>
+        </div>
+      </div>
+
+      <div class="sidebar-actions">
+        <button id="upload-button" class="button primary" type="button">
+          <span aria-hidden="true">＋</span> 上传文档
+        </button>
+        <button id="examples-button" class="button subtle" type="button" title="导入项目自带的虚构示例制度">
+          导入示例制度
+        </button>
+        <input id="file-input" type="file" accept=".pdf,.txt" multiple hidden>
+      </div>
+
+      <div class="section-title">
+        <span>知识库</span>
+        <span id="document-count" class="counter">0</span>
+      </div>
+      <div id="document-list" class="document-list" aria-live="polite"></div>
+
+      <div class="sidebar-footer">
+        <div id="status-panel" class="status-panel"></div>
+        <p class="privacy-note">数据仅保存在本机 · 示例制度均为虚构</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h2>知识库问答</h2>
+          <p id="mode-caption">正在连接本地服务…</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="mode-switch" role="group" aria-label="回答模式">
+            <button id="mode-agent" class="mode active" type="button" aria-pressed="true" title="由 ReAct Agent 自主决定是否调用工具">Agent</button>
+            <button id="mode-rag" class="mode" type="button" aria-pressed="false" title="直接检索并生成回答，不经过智能体">RAG 直答</button>
+          </div>
+          <button id="new-chat" class="button ghost" type="button">新对话</button>
+        </div>
+      </header>
+
+      <section id="chat-scroll" class="chat-scroll" aria-live="polite">
+        <div id="empty-state" class="empty-state">
+          <div class="orbit" aria-hidden="true">
+            <span class="orbit-core">知</span>
+            <i></i><i></i><i></i>
+          </div>
+          <p class="eyebrow">Enterprise Knowledge Agent</p>
+          <h3>今天想从知识库里查什么？</h3>
+          <p class="empty-copy">Agent 会自动判断是否需要检索内部知识库、调用联网搜索或其他工具，再依据资料回答。</p>
+          <div id="suggestions" class="suggestions"></div>
+        </div>
+        <div id="message-list" class="message-list"></div>
+      </section>
+
+      <footer class="composer-wrap">
+        <div id="notice" class="notice" role="status" aria-live="polite"></div>
+        <form id="chat-form" class="composer">
+          <textarea id="question" rows="2" maxlength="1000" placeholder="向知识库提问，或说“联网搜索今天上海天气”…" aria-label="输入问题"></textarea>
+          <button id="send-button" class="button send" type="submit">发送</button>
+        </form>
+        <div class="composer-meta">
+          <span>Enter 发送 · Shift + Enter 换行</span>
+          <span id="generation-mode-label">Agent 模式</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+  <script src="/web/app.js"></script>
+</body>
+</html>

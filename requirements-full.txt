@@ -1,0 +1,6 @@
+-r requirements.txt
+
+# Full mode: Milvus vector database and optional MySQL metadata backend.
+# Server in docker-compose.yml is Milvus 2.5.x; keep the client on 2.5.x too.
+pymilvus>=2.5.10,<2.6
+PyMySQL[rsa]>=1.1,<2

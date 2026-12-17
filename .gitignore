@@ -1,0 +1,12 @@
+.venv/
+.env
+data/
+data-*/
+__pycache__/
+*.py[cod]
+*.log
+.idea/
+.vscode/
+.pytest_cache/
+.DS_Store
+pip-install.log
